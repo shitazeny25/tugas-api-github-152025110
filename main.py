@@ -14,3 +14,11 @@ def ambil_repo(username):
   if respons.status_code == 200:
     return respons.json()
   return None
+
+def tampilkan_profil(data):
+  print("Username :", data["login"])
+  print("nama : ", data["name"])
+  print("Jumlah Repository Publik : ", data["public_repos"])
+  print("Followers : ", data["followers"])
+  print("Following : ", data["following"])
+  print("Tanggal Akun Dibuat : ", data["created_at"])
