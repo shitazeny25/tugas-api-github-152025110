@@ -16,6 +16,22 @@ def satu_mahasiswa(id):
         if m["id"] == id:
             return jsonify(m), 200
     return jsonify({"pesan": "Data tidak ditemukan"}), 404
-    
+
+
+@app.route("/mahasiswa", methods=["POST"])
+def tambah_mahasiswa():
+  data = request.get_json(silent=True) or {}
+  if not data.get("nama") or not data.get("nim"):
+        return jsonify({"pesan": "Nama dan NIM wajib diisi"}), 400
+  id_baru = max((m["id"] for m in mahasiswa), default=0) + 1
+  baru = {
+      "id": id_baru,
+      "nama": data["nama"],
+      "nim": data["nim"],
+      "jurusan": data.get("jurusan", ""),
+  }
+  mahasiswa.append(baru)
+  return jsonify(baru), 201
+  
 if __name__ == "__main__":
   app.run(debug=True)
