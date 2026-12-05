@@ -45,5 +45,13 @@ def edit_mahasiswa(id):
 
   return jsonify({"pesan": "Data tidak ditemukan"}), 404
 
+@app.route("/mahasiswa/<int:id>", methods=["DELETE"])
+def hapus_mahasiswa(id):
+  for m in mahasiswa:
+        if m["id"] == id:
+          mahasiswa.remove(m)
+          return jsonify(({"pesan": "Data berhasil dihapus"})), 200
+  return jsonify({"pesan": "Data tidak ditemukan"}), 404
+
 if __name__ == "__main__":
   app.run(debug=True)
