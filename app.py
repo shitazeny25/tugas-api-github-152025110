@@ -17,7 +17,6 @@ def satu_mahasiswa(id):
             return jsonify(m), 200
     return jsonify({"pesan": "Data tidak ditemukan"}), 404
 
-
 @app.route("/mahasiswa", methods=["POST"])
 def tambah_mahasiswa():
   data = request.get_json(silent=True) or {}
@@ -32,6 +31,19 @@ def tambah_mahasiswa():
   }
   mahasiswa.append(baru)
   return jsonify(baru), 201
-  
+
+@app.route("/mahasiswa/<int:id>", methods=["PUT"])
+def edit_mahasiswa(id):
+  data = request.get_json(silent=True) or {}
+
+  for m in mahasiswa:
+      if m["id"] == id:
+          m["nama"] = data.get("nama", m["nama"])
+          m["nim"] = data.get("nim", m["nim"])
+          m["jurusan"] = data.get("jurusan", m["jurusan"])
+          return jsonify(m), 200
+
+  return jsonify({"pesan": "Data tidak ditemukan"}), 404
+
 if __name__ == "__main__":
   app.run(debug=True)
